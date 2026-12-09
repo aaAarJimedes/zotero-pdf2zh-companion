@@ -64,7 +64,7 @@ def install(server, enabled):
     if execute.read_bytes() != before:
         raise RuntimeError("Server changed during installation")
     if after != before:atomic(execute, after)
-    return {"enabled": enabled, "hook_changed": after != before, "version": "2.2.0"}
+    return {"enabled": enabled, "hook_changed": after != before, "version": "2.2.1"}
 
 
 if __name__ == "__main__":

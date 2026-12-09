@@ -1,3 +1,11 @@
+# 2.2.1 verification (2026-12-09)
+
+The enhanced translator reproduced HTTP 400 `unsupported_parameter` / `max_tokens` against the official API with `gpt-6.1-terra`, while the native translator succeeded. A regression first failed with the old request, then passed after official API requests used `max_completion_tokens`; the compatible-gateway case still requires `max_tokens`.
+
+Passed the complete existing CI suite and the installed-runtime quality/figure checks, package/source/hash verification, and an actual installed enhancement → native `get_translator` startup check against the official API using only the fixed `Hello` health check. No paper was submitted, no existing PDF was overwritten, and full-paper layout/reattachment was not retested.
+
+The affected machine also had an activated `OpenAI` API entry but `next_service=openai`; the main plugin compares these strings exactly. Its local entry was normalized to the selected service, with all other API fields unchanged. This local preference correction is not a fork or a new plugin feature. Zotero was closed during installation; package registration is checked by its native profile-package scan on the next launch.
+
 # 2.2.0 verification (2026-10-13)
 
 Environment: Windows x64, PSF Python 3.13.16, Zotero 10.0.6, official PDF2zh add-on/Server 4.1.7, pdf2zh-next 2.9.0 and BabelDOC 0.6.2. The tested companion XPI is 2.2.0. Other operating systems and Python versions have not completed this installation flow.

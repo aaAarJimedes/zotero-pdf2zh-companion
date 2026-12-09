@@ -46,6 +46,21 @@ def run():
     prompt="## Here is the input:\n"+json.dumps(batch)
     translator.client.chat.completions.create=lambda **k:N(choices=[N(message=N(content=valid_batch))],usage=None)
     assert json.loads(g.translate(translator,prompt,llm=True,rate_limit_params={"request_json_mode":True}))==json.loads(valid_batch)
+    # Official reasoning models reject the legacy max_tokens parameter.
+    translator.client.base_url="https://api.openai.com/v1/"
+    def official_create(**args):
+        if "max_tokens" in args:
+            raise AssertionError("official API received obsolete max_tokens")
+        assert args["max_completion_tokens"] == 32768
+        return N(choices=[N(message=N(content='{"translation":"你好"}'))],usage=None)
+    translator.client.chat.completions.create=official_create
+    assert g.translate(translator,"Hello",ignore_cache=True)=="你好"
+    translator.client.base_url="https://gateway.example/v1/"
+    def compatible_create(**args):
+        assert args["max_tokens"] == 32768 and "max_completion_tokens" not in args
+        return N(choices=[N(message=N(content='{"translation":"你好"}'))],usage=None)
+    translator.client.chat.completions.create=compatible_create
+    assert g.translate(translator,"Hello",ignore_cache=True)=="你好"
     if "--offline" in sys.argv:
         print("PASS: offline response/cache/batch checks");return
     # Verify against the actual pinned runtime, including its procress spelling.

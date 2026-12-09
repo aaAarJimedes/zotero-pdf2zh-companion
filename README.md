@@ -1,10 +1,12 @@
 # PDF2zh 本地伴侣
 
-当前版本 **2.2.0**。在 Zotero 工具栏提供一个 Server 按钮，启动或复用本机服务，再用 Zotero 内置查看器打开服务页面。翻译与附件导入仍由官方 PDF2zh 主插件处理。
+当前版本 **2.2.1**。在 Zotero 工具栏提供一个 Server 按钮，启动或复用本机服务，再用 Zotero 内置查看器打开服务页面。翻译与附件导入仍由官方 PDF2zh 主插件处理。
 
 2026-10-13 已核对[官方发行版](https://github.com/guaguastandup/zotero-pdf2zh/releases/tag/v4.1.7)：最新版本仍为 **4.1.7**，本机主插件与官方 XPI 摘要一致。官方主分支此后只有 README 更新，没有需要替换的程序更新。本项目不维护上游分叉，也不分发主插件或整套 Python 环境。
 
 另一台 Windows 电脑安装官方主插件、本伴侣、下述 Python/Server 环境，并填写自己的 API 配置后，即可使用相同增强。启动环境修复、后台进度、历史清空、图表保护和质量检查都由伴侣部署，不需要手改 Server 或 `site-packages`。
+
+2.2.1 修复 OpenAI 官方推理模型拒绝 max_tokens 的问题：官方 API 使用 max_completion_tokens，其他兼容网关保持原参数。配置 LLM API 后须启用对应条目，并确保其服务名与所选翻译服务一致（原版按大小写精确匹配）。
 
 ## 默认译文与排版增强
 

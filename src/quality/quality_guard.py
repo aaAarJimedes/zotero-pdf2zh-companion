@@ -12,6 +12,7 @@ import math
 import re
 import threading
 import unicodedata
+from urllib.parse import urlsplit
 
 from figure_guard import install_graphics, should_preserve_character
 
@@ -143,7 +144,8 @@ class QualityGuard:
             translator.rate_limiter.wait(params)
             self.count("api_attempts")
             try:
-                options = {"max_tokens": 32768, **translator.options}
+                limit = ("max_completion_tokens" if urlsplit(str(getattr(translator.client, "base_url", ""))).hostname == "api.openai.com" else "max_tokens")
+                options = {limit: 32768, **translator.options}
                 response = translator.client.chat.completions.create(
                     model=translator.model,
                     messages=[{"role": "system", "content": instruction},
